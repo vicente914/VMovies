@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VMovies</title>
+    <script defer src="index.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-contenido">
+            <h1>VMovies</h1>
+            <div class="buscador-grupo">
+                <input type="text" id="inputBuscar" placeholder="Buscar película...">
+                <button class="boton" id="btnBuscar">Buscar</button>
+                <select class="boton" id="selectTipo">
+                    <option value="movie" selected>Películas</option>
+                    <option value="series">Series</option>
+                </select>
+                <button class="boton" id="btnFavoritas">Favoritas</button>
+            </div>
+        </div>
+    </header>
+    <div id="contenedorPeliculas"></div>
+</body>
+<div id="modalDetalle" class="modal oculto">
+    <div class="modal-contenido">
+        <button id="btnCerrarModal" class="modal-cerrar">&times;</button>
+        <div id="detalleContenido"></div>
+    </div>
+</div>
+</html>
