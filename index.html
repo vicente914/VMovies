@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VMovies</title>
-    <script defer src="index.js"></script>
-    <link rel="stylesheet" href="style.css">
+    <script type="module" src="scripts/main.js"></script>
+    <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
     <header>
@@ -23,11 +23,13 @@
         </div>
     </header>
     <div id="contenedorPeliculas"></div>
-</body>
-<div id="modalDetalle" class="modal oculto">
-    <div class="modal-contenido">
-        <button id="btnCerrarModal" class="modal-cerrar">&times;</button>
-        <div id="detalleContenido"></div>
+
+    <div id="modalDetalle" class="modal oculto">
+        <div class="modal-contenido">
+            <button id="btnCerrarModal" class="modal-cerrar">&times;</button>
+            <div id="detalleContenido"></div>
+        </div>
     </div>
-</div>
+</body>
+
 </html>
