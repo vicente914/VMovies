@@ -2,6 +2,10 @@
 
 import { buscarPeliculas } from "./api.js";
 import { maquetarPeliculas, mostrarMensaje, limpiarContenedor } from "./tarjetas.js";
+import { obtenerFavoritos } from "./favoritos.js";
+
+const btnFavoritas = document.getElementById("btnFavoritas");
+let modoFavoritas = false;
 
 const btnBuscar = document.getElementById("btnBuscar");
 const inputBuscar = document.getElementById("inputBuscar");
@@ -16,8 +20,25 @@ let cargando = false;     // hay una petición en curso?
 let controladorActual = null;
 let temporizadorBusqueda;
 
+function mostrarFavoritos(){
+    if(controladorActual){
+        controladorActual.abort(); //cancelamos busqueda en curso
+    }
+
+    cargando = false;
+    hayMas = false;
+    limpiarContenedor();
+
+    const listaFavoritos = obtenerFavoritos();
+
+    maquetarPeliculas(listaFavoritos);
+}
+
 //Empieza una busqueda desde cero
 function nuevaBusqueda(texto){
+    modoFavoritas = false;
+    btnFavoritas.classList.remove("activo");
+
     if(controladorActual){
         controladorActual.abort(); //cancela la petición de la búsqueda anterior
     }
@@ -102,6 +123,19 @@ export function iniciarBusqueda(){
     selectTipo.addEventListener("change", () => {
         const texto = inputBuscar.value.trim();
         if(texto) nuevaBusqueda(texto);
+    });
+
+    btnFavoritas.addEventListener("click", ()=>{
+        clearTimeout(temporizadorBusqueda); //anulamos cualquier busqueda pendiente del input
+        
+        if(modoFavoritas){
+            nuevaBusqueda(inputBuscar.value.trim());
+        }
+        else{
+            modoFavoritas = true;
+            btnFavoritas.classList.add("activo");
+            mostrarFavoritos();
+        }
     });
 
     window.addEventListener("scroll", comprobarScroll);
